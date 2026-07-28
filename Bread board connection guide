@@ -1,0 +1,20 @@
+ WIRING
+
+Microcontroller used is the Arduino Uno.
+
+  SSD1306 OLED (I2C):
+    VCC -> 5V (or 3.3V, check your module)
+    GND -> GND
+    SCL -> A5 (Uno/Nano)
+    SDA -> A4 (Uno/Nano)
+
+  Joystick module:
+    VRx -> A0   (not used, reserved for future left/right)
+    VRy -> A1   (push UP = jump, push DOWN = duck)
+    SW  -> D2   (press = jump, also used to restart after game over)
+    VCC -> 5V
+    GND -> GND
+
+  LIBRARIES NEEDED FOR ARDUINO IDE(Library Manager):
+    - Adafruit GFX Library
+    - Adafruit SSD1306
