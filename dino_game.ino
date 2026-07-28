@@ -1,30 +1,8 @@
 /*
-  ================================================================
-  DINO JUMP - OLED + Joystick Edition
-  ================================================================
-  Chrome-Dino-style endless runner for a 128x64 SSD1306 OLED,
+  DINO JUMP - OLED + Joystick Edition (Nan's version😁😁)
+
+  Chrome-like Dino-style endless runner for a 128x64 (0.96inch) SSD1306 OLED,
   controlled with a standard 2-axis analog joystick module.
-
-  WIRING
-  ------
-  SSD1306 OLED (I2C):
-    VCC -> 5V (or 3.3V, check your module)
-    GND -> GND
-    SCL -> A5 (Uno/Nano)
-    SDA -> A4 (Uno/Nano)
-
-  Joystick module:
-    VRx -> A0   (not used, reserved for future left/right)
-    VRy -> A1   (push UP = jump, push DOWN = duck)
-    SW  -> D2   (press = jump, also used to restart after game over)
-    +5V -> 5V
-    GND -> GND
-
-  LIBRARIES NEEDED (Library Manager):
-    - Adafruit GFX Library
-    - Adafruit SSD1306
-
-  ================================================================
 */
 
 #include <Wire.h>
