@@ -1,5 +1,5 @@
 /*
-  DINO JUMP - OLED + Joystick Edition (Nan's version😁😁)
+  DINO JUMP: OLED + Joystick (Nan's version😁😁)
 
   Chrome-like Dino-style endless runner for a 128x64 (0.96inch) SSD1306 OLED,
   controlled with a standard 2-axis analog joystick module.
@@ -9,23 +9,23 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-// ---------- Display setup ----------
+// Display setup
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_RESET -1
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
-// ---------- Pins ----------
+//  Pins 
 #define PIN_VRX A0
 #define PIN_VRY A1
 #define PIN_SW  2
 
-// ---------- Ground / physics ----------
+//  Ground / physics 
 const int GROUND_Y = 54;          // y coordinate of the ground line
 const float GRAVITY = 0.9f;
 const float JUMP_VELOCITY = -8.5f;
 
-// ---------- Dino ----------
+//  Dino (just a basic block with jumping ability)
 int dinoX = 12;
 float dinoY = GROUND_Y;           // top-left y of dino sprite
 float dinoVelY = 0;
@@ -36,7 +36,7 @@ const int DINO_W = 10;
 const int DINO_H_STAND = 14;
 const int DINO_H_DUCK = 8;
 
-// ---------- Obstacles ----------
+//  Obstacles
 struct Obstacle {
   float x;
   int w;
@@ -47,7 +47,7 @@ struct Obstacle {
 const int MAX_OBSTACLES = 3;
 Obstacle obstacles[MAX_OBSTACLES];
 
-// ---------- Game state ----------
+//  Game state 
 float gameSpeed = 3.0f;
 unsigned long score = 0;
 unsigned long lastScoreTick = 0;
@@ -87,9 +87,8 @@ void loop() {
   drawGame();
 }
 
-// ---------------------------------------------------------------
+
 // Input
-// ---------------------------------------------------------------
 void readInput() {
   int vry = analogRead(PIN_VRY);
   bool swPressed = (digitalRead(PIN_SW) == LOW);
@@ -106,9 +105,8 @@ void readInput() {
   isDucking = wantDuck && !isJumping;
 }
 
-// ---------------------------------------------------------------
+
 // Physics
-// ---------------------------------------------------------------
 void updatePhysics() {
   if (isJumping) {
     dinoVelY += GRAVITY;
@@ -123,9 +121,8 @@ void updatePhysics() {
   }
 }
 
-// ---------------------------------------------------------------
+
 // Obstacles
-// ---------------------------------------------------------------
 void updateObstacles() {
   for (int i = 0; i < MAX_OBSTACLES; i++) {
     if (obstacles[i].active) {
@@ -141,7 +138,7 @@ void updateObstacles() {
     nextSpawnGap -= 40;
     if (nextSpawnGap <= 0) {
       spawnObstacle();
-      // Gap scales down slightly as speed increases, with randomness
+      // Gap reduces as speed increases, with more randomness
       int baseGap = 900 - (int)(gameSpeed * 40);
       if (baseGap < 350) baseGap = 350;
       nextSpawnGap = baseGap + random(0, 400);
@@ -162,9 +159,9 @@ void spawnObstacle() {
   }
 }
 
-// ---------------------------------------------------------------
+
 // Score / difficulty
-// ---------------------------------------------------------------
+
 void updateScore() {
   if (millis() - lastScoreTick > 100) {
     lastScoreTick = millis();
@@ -175,9 +172,8 @@ void updateScore() {
   }
 }
 
-// ---------------------------------------------------------------
-// Collision
-// ---------------------------------------------------------------
+
+// Collision with obstacle
 void checkCollisions() {
   int dh = isDucking ? DINO_H_DUCK : DINO_H_STAND;
   int dTop = (int)dinoY - dh;
@@ -202,9 +198,8 @@ void checkCollisions() {
   }
 }
 
-// ---------------------------------------------------------------
-// Rendering
-// ---------------------------------------------------------------
+
+// Visual Rendering
 void drawGame() {
   display.clearDisplay();
 
@@ -224,7 +219,7 @@ void drawGame() {
     }
   }
 
-  // Score, top-right
+  // Score, top-right corner
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
   display.setCursor(90, 0);
@@ -262,9 +257,8 @@ void handleGameOverInput() {
   }
 }
 
-// ---------------------------------------------------------------
-// Reset
-// ---------------------------------------------------------------
+
+// Reset after loss
 void resetGame() {
   dinoY = GROUND_Y;
   dinoVelY = 0;
