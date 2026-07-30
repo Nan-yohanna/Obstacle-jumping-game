@@ -2,16 +2,16 @@
 
 Microcontroller used is the Arduino Uno.
 
-  SSD1306 OLED (I2C):
+  SSD1306 OLED (I2C) 0.96 inch:
     VCC -> 5V (or 3.3V, check your module)
     GND -> GND
-    SCL -> A5 (Uno/Nano)
-    SDA -> A4 (Uno/Nano)
+    SCL -> A5 (Uno)
+    SDA -> A4 (Uno)
 
   Joystick module:
     VRx -> A0   (not used, reserved for future left/right)
     VRy -> A1   (push UP = jump, push DOWN = duck)
-    SW  -> D2   (press = jump, also used to restart after game over)
+    SW  -> D2   (press = jump, also used to restart after game over) // this is the only control used in the game as of now.
     VCC -> 5V
     GND -> GND
 
